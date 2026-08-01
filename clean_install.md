@@ -81,16 +81,16 @@ sudo mkdir /mnt/home                              # home
 sudo mount /dev/nvme0n1p4 /mnt/home               # activate swap
 
 # Essential packages to install
-pacstrap -K /mnt base linux linux-firmware intel-ucode iwd sudo man-db man-pages # If we have internet, we can add neovim git
+pacstrap -K /mnt base linux linux-firmware intel-ucode iwd sudo man-db man-pages jq # If we have internet, we can add neovim git, jq is used for formatting json files (mostly kulala response at this moment)
 
 # fstab generation
-genfstab -U /mnt >> /mnt/etc/fstab
+genfstab -U /mnt > /mnt/etc/fstab
 
 # Enter in chroot
 arch-chroot /mnt
 
 # Install basic packages in the chroot
-pacman -S tlp dhcpd wl-clipboard cliphist
+pacman -S tlp wl-clipboard cliphist
 
 # Forbid non-root users to read the kernel
 chmod 700 /boot
@@ -101,9 +101,6 @@ passwd <your_pseudo>
 
 # Create the password for root
 passwd
-
-# Define neovim as the default text editor
-EDITOR=nvim 
 
 # In visudo add our user
 visudo
@@ -159,7 +156,7 @@ lsblk -f | grep swap -> To find the swap partition UUID
 title   Arch Linux
 linux   /vmlinuz-linux
 initrd  /intel-ucode.img
-initrd  /initramfs-linux-zen.img
+initrd  /initramfs-linux.img
 options root=PARTUUID=XXXX rw i915.enable_psr=1 i915.enable_fbc=1 i915.enable_guc=2 quiet resume=PARTUUID=XXXX # Ne pas oublier le rw apres le PARTUUID, il faut ajouter le quiet et resume si on est pas en hardened
 ```
 ```
@@ -188,7 +185,7 @@ console-mode max
 
 # Get out of chroot
 exit
-unmount -R /mnt
+umount -R /mnt
 reboot
 
 # After installation

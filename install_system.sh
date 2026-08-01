@@ -93,7 +93,6 @@ typeset -a PACKAGE_LIST_ARCH
 PACKAGE_LIST_COMMON=(eza bat fd curl wget)
 PACKAGE_LIST_DEBIAN=()
 # vivid is used for the LS_COLOR environment variable
-# jq is used for formatting json files (mostly kulala response at this moment)
 # yazi is a terminal file manager
 # shfmt is a shell parser, formatter, and interpreter with bash support.
 # zoxide is a smarter cd command
@@ -128,7 +127,6 @@ PACKAGE_LIST_ARCH=(
   slurp
   lazygit
   vivid
-  jq
   yazi
   rustup
   shfmt
