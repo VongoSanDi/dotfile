@@ -1,16 +1,26 @@
-vim.pack.add({ 'https://github.com/nvim-mini/mini.ai' })
+local ai = require("mini.ai")
 
-  -- Better Around/Inside textobjects
-  --
-  -- Examples:
-  --  - va)  - [V]isually select [A]round [)]paren
-  --  - yiiq - [Y]ank [I]nside [I]+1 [Q]uote
-  --  - ci'  - [C]hange [I]nside [']quote
-  require('mini.ai').setup {
-    -- NOTE: Avoid conflicts with the built-in incremental selection mappings on Neovim>=0.12 (see `:help treesitter-incremental-selection`)
-    mappings = {
-      around_next = 'aa',
-      inside_next = 'ii',
-    },
-    n_lines = 500,
-  }
+ai.setup({
+	custom_textobjects = {
+		-- aB / iB: the whole buffer
+		--   ggdaB  -> delete everything
+		--   yiB    -> copy the whole file
+		B = MiniExtra.gen_ai_spec.buffer(),
+
+		-- aF / iF: a function definition (not a call)
+		--   vaF    -> select the whole function
+		--   diF    -> delete the function body only
+		F = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+
+		-- ao / io: a code block (if, for, while...)
+		--   dao    -> delete the whole block
+		--   cio    -> change the content of the block
+		o = ai.gen_spec.treesitter({ a = "@block.outer", i = "@block.inner" }),
+	},
+
+	-- Only match a textobject that surrounds the cursor.
+	-- To target something else, ask explicitly:
+	--   `an` / `in` = next one      (e.g. cinq" -> change the next "quotes")
+	--   `al` / `il` = previous one  (e.g. dal)  -> delete the last (a)rgument)
+	search_method = "cover",
+})

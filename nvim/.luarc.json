@@ -1,0 +1,14 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "runtime": {
+    "version": "LuaJIT"
+  },
+  "workspace": {
+    "checkThirdParty": false,
+    "library": [
+      "$VIMRUNTIME",
+      "${3rd}/luv/library",
+      "~/.local/share/nvim/site/pack/core/opt"
+    ]
+  }
+}

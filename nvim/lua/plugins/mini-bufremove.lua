@@ -1,3 +1,3 @@
-vim.pack.add({ 'https://github.com/nvim-mini/mini.bufremove' })
-
-require('mini.bufremove').setup()
+require("mini.bufremove").setup({
+	silent = true,
+})
