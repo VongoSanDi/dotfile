@@ -50,8 +50,8 @@ copy_config() {
   for file in "$CONFIG_DIR"/*; do
     filename=$(basename "$file")
 
-    # Skip install.zsh
-    if [[ "$filename" == "install.zsh" ]]; then
+    # Skip install.sh
+    if [[ "$filename" == "install.sh" ]]; then
       echo "⚠️  Ignoré : $filename"
       continue
     fi
