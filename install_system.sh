@@ -2,42 +2,10 @@
 set -euo pipefail
 
 # ────────────────────────────────
-# 📁 Création lien environment.d
-# ────────────────────────────────
-link_environment_dir() {
-  local SRC="$HOME/.dotfile/environment.d"
-  local DEST="$HOME/.config/environment.d"
-
-  echo "🔗 Lien symbolique pour environment.d → $DEST"
-
-  # If the destination folder already exist, we delete it so we can start anew
-  # If it doesn't exist we create it
-  if [[ -d "$DEST" || -L "$DEST" ]]; then
-    echo "📦 Suppression de l'ancien $DEST"
-    $DRY_RUN || rm -rf "$DEST"
-  else
-    echo "Creation du dossier de destination"
-    mkdir -p $DEST
-  fi
-
-  if [[ -d "$SRC" ]]; then
-    if $DRY_RUN; then
-      echo "🔍 [dry-run] ln -s $SRC $DEST"
-    else
-      ln -s "$SRC" "$DEST"
-    fi
-  else
-    echo "❌ Le dossier source $SRC n'existe pas."
-  fi
-}
-
-# ────────────────────────────────
 # ⚙️ Flags & dry-run
 # ────────────────────────────────
 DRY_RUN=false
 REBOOT=true
-
-link_environment_dir
 
 # Gestion des arguments
 for arg in "$@"; do

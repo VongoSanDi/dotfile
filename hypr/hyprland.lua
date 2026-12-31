@@ -62,9 +62,10 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("GTK_THEME", "Papirus-Dark:dark")
+hl.env("XCURSOR_THEME", "rose-pine-hyprcursor")
+hl.env("XCURSOR_SIZE", "24")
 
 -- Set these variable here because Yazi look for these in the startup shell, I use bash as the system bash and nushell as the interactive shell
 -- so yazi have difficulties finding thse env var
